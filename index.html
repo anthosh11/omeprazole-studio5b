@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santhosh Telluri — Omeprazole: Turning Down the Acid Tap</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F8FAFC',
+            ink: '#0F172A',
+            tealbrand: '#0D9488',
+            amberacid: '#D97706',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom calm medical-editorial animations and visual transitions */
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes acidFlow {
+      0% { transform: translateY(0px); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateY(-58px); opacity: 0; }
+    }
+
+    @keyframes dissolvePulse {
+      0% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.06); opacity: 0.4; }
+      100% { transform: scale(1.12); opacity: 0; }
+    }
+
+    @keyframes drugRelease {
+      0% { transform: translate(0, 0) scale(0.8); opacity: 0; }
+      40% { opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1); opacity: 1; }
+    }
+
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .acid-dot {
+      animation: acidFlow 2.2s infinite ease-in;
+    }
+    .acid-dot-delay-1 { animation-delay: 0.4s; }
+    .acid-dot-delay-2 { animation-delay: 0.9s; }
+    .acid-dot-delay-3 { animation-delay: 1.4s; }
+    .acid-dot-delay-4 { animation-delay: 1.8s; }
+
+    .acid-paused .acid-dot {
+      animation-play-state: paused;
+      opacity: 0.15 !important;
+      transition: opacity 0.5s ease;
+    }
+
+    .shell-dissolving {
+      animation: dissolvePulse 1.4s ease-out forwards;
+    }
+
+    .pellet-active {
+      animation: drugRelease 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Clean print / PDF export styling for Studio 5b backup attachments */
+    @media print {
+      header, .ph-slider, #btn-stomach, #btn-intestine, #cmp-btn-antacid, #cmp-btn-omeprazole,
+      [id^="step-btn-"] {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      section, footer {
+        break-inside: avoid;
+      }
+    }
+
+    /* Smooth custom range slider */
+    input[type="range"].ph-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #D97706 0%, #F59E0B 40%, #14B8A6 65%, #0D9488 100%);
+      outline: none;
+    }
+    input[type="range"].ph-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid #0F172A;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    input[type="range"].ph-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid #0F172A;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- Sticky Minimal Navigation -->
+  <header class="sticky top-0 z-40 bg-canvas/85 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2 font-bold text-ink tracking-tight text-sm sm:text-base">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-teal-600 text-white shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="4" y="8" width="16" height="8" rx="4" />
+            <line x1="12" y1="8" x2="12" y2="16" />
+          </svg>
+        </span>
+        <span>Omeprazole</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#overview" class="hover:text-teal-700 transition-colors">What It Is</a>
+        <a href="#coating" class="hover:text-teal-700 transition-colors">How It’s Taken</a>
+        <a href="#mechanism" class="hover:text-teal-700 transition-colors">How It Works</a>
+        <a href="#compare" class="hover:text-teal-700 transition-colors">vs Antacids</a>
+        <a href="#discovery" class="hover:text-teal-700 transition-colors">Discovery</a>
+      </nav>
+      <a href="#mechanism" class="text-xs sm:text-sm font-semibold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 px-3.5 py-2 rounded-xl transition-colors">
+        Explore Mechanism
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-16 sm:space-y-24">
+
+    <!-- 1. Hero Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold uppercase tracking-wide">
+          Plain-English Science Explainer
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight leading-tight">
+          Omeprazole: <br class="hidden sm:block" />
+          <span class="text-teal-600">Turning Down the Acid Tap</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+          Instead of mopping up stomach acid after it burns, one tiny delayed-release pill travels safely to the bloodstream and switches off the microscopic pumps making acid for over 24 hours.
+        </p>
+
+        <!-- Quick-Stat Badges -->
+        <div class="flex flex-wrap gap-3 pt-1">
+          <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-medium text-ink">
+            <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+            Small Molecule / PPI
+          </div>
+          <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-medium text-ink">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            Oral Delayed-Release
+          </div>
+          <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-medium text-ink">
+            <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+            24h+ Relief
+          </div>
+        </div>
+      </div>
+
+      <!-- Enteric-Coated Capsule SVG Illustration -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="w-full max-w-sm bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col items-center">
+          <svg viewBox="0 0 320 220" class="w-full h-auto animate-float" role="img" aria-label="Illustration of an enteric-coated omeprazole capsule containing delayed-release pellets">
+            <!-- Soft halo -->
+            <ellipse cx="160" cy="186" rx="95" ry="12" fill="#E2E8F0" opacity="0.65" />
+            <!-- Capsule Outer Protective Shell (cutaway view) -->
+            <g transform="rotate(-18 160 110)">
+              <!-- Left Solid Half (Teal) -->
+              <path d="M80 70 H160 V150 H80 A40 40 0 0 1 80 70 Z" fill="#0D9488" />
+              <!-- Right Translucent Half showing enteric pellets -->
+              <path d="M160 70 H240 A40 40 0 0 1 240 150 H160 V70 Z" fill="#F1F5F9" stroke="#0D9488" stroke-width="4" />
+              <!-- Highlight sheen -->
+              <path d="M88 84 H232" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.35" />
+              <!-- Enteric-coated tiny pellets inside -->
+              <circle cx="182" cy="96" r="8" fill="#D97706" />
+              <circle cx="204" cy="92" r="7" fill="#F59E0B" />
+              <circle cx="224" cy="104" r="8" fill="#D97706" />
+              <circle cx="186" cy="120" r="7" fill="#F59E0B" />
+              <circle cx="208" cy="124" r="9" fill="#0D9488" opacity="0.85" />
+              <circle cx="230" cy="126" r="7" fill="#D97706" />
+              <circle cx="176" cy="136" r="6" fill="#F59E0B" />
+              <!-- Center seam -->
+              <line x1="160" y1="68" x2="160" y2="152" stroke="#0F766E" stroke-width="4" />
+            </g>
+            <!-- Callout label -->
+            <line x1="210" y1="70" x2="245" y2="42" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3" />
+            <circle cx="210" cy="70" r="3" fill="#0D9488" />
+            <text x="195" y="34" fill="#0F172A" font-size="11" font-weight="600" font-family="Inter, sans-serif">Acid-proof granules</text>
+          </svg>
+          <p class="mt-2 text-xs text-slate-500 text-center">
+            Each capsule protects hundreds of microscopic acid-resistant beads until they pass the stomach.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. What It Is & What It Treats -->
+    <section id="overview" class="space-y-6">
+      <div class="space-y-2">
+        <p class="text-xs font-bold uppercase tracking-wider text-teal-700">The Basics</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">What It Is &amp; What It Treats</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Card 1: What It Is -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-ink">What It Is</h3>
+            <span class="text-xs font-mono font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">C<sub>17</sub>H<sub>19</sub>N<sub>3</sub>O<sub>3</sub>S</span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Omeprazole is a <strong>small-molecule prodrug</strong> in the <strong>substituted benzimidazole</strong> class of proton pump inhibitors (PPIs). “Prodrug” simply means it is swallowed in a sleepy, inactive form and only switches on once it reaches the acidic space inside your stomach’s acid-making cells.
+          </p>
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <p class="text-xs text-slate-500">Drug Class</p>
+              <p class="text-sm font-semibold text-ink">Proton Pump Inhibitor</p>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <p class="text-xs text-slate-500">Molecular Style</p>
+              <p class="text-sm font-semibold text-ink">Substituted Benzimidazole</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: What It Treats -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-ink">What It Treats</h3>
+            <span class="text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-lg">Acid-Related Care</span>
+          </div>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Stomach acid helps digest food, but when there is too much of it—or it splashes upward—it irritates delicate tissue. Omeprazole gives that lining quiet time to heal.
+          </p>
+          <ul class="space-y-2.5 text-sm text-slate-700 pt-1">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 rounded-full bg-teal-500 shrink-0"></span>
+              <span><strong>GERD (acid reflux):</strong> Frequent heartburn caused by stomach acid splashing into the throat.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 rounded-full bg-teal-500 shrink-0"></span>
+              <span><strong>Stomach &amp; duodenal ulcers:</strong> Painful sores in the digestive lining that need lower acid to close up.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 rounded-full bg-teal-500 shrink-0"></span>
+              <span><strong>Erosive oesophagitis:</strong> Inflammation and surface damage to the food pipe from repeated reflux.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 h-2 w-2 rounded-full bg-teal-500 shrink-0"></span>
+              <span><strong><em>H. pylori</em> combo therapy:</strong> Paired with antibiotics to clear ulcer-causing stomach bacteria.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Enteric Coating Simulator -->
+    <section id="coating" class="space-y-6">
+      <div class="space-y-2">
+        <p class="text-xs font-bold uppercase tracking-wider text-teal-700">How It Is Taken</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">The Enteric Coating Simulator</h2>
+        <p class="text-sm sm:text-base text-slate-600 max-w-2xl">
+          Stomach acid would destroy omeprazole on contact. Slide the pH bar or tap a zone to see how the protective enteric coating acts like a waterproof jacket until the pill reaches the small intestine.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <!-- Quick Toggle Buttons -->
+        <div class="flex flex-wrap gap-3">
+          <button id="btn-stomach" type="button" onclick="setEnvironment('stomach')" class="px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all bg-amber-50 border-amber-400 text-amber-900 shadow-sm">
+            Stomach (Acidic pH ~1.5–2)
+          </button>
+          <button id="btn-intestine" type="button" onclick="setEnvironment('intestine')" class="px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100">
+            Small Intestine (Alkaline pH ~6–7)
+          </button>
+        </div>
+
+        <!-- Slider Control -->
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs font-semibold text-slate-500">
+            <span>Acidic (pH 1.5)</span>
+            <span id="ph-readout" class="text-amber-700 text-sm font-bold">Current: pH 1.8 — Stomach</span>
+            <span>Alkaline (pH 7.0)</span>
+          </div>
+          <input id="ph-slider" type="range" min="1.5" max="7.0" step="0.1" value="1.8" class="w-full ph-slider" aria-label="Digestive tract pH slider" />
+        </div>
+
+        <!-- Interactive SVG Stage -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-2">
+          <div class="lg:col-span-7 rounded-2xl border border-slate-200 p-4 transition-colors duration-500" id="sim-bg" style="background-color: #FFFBEB;">
+            <svg viewBox="0 0 420 210" class="w-full h-auto" role="img" aria-label="Enteric coating behavior in stomach versus small intestine">
+              <!-- Fluid label -->
+              <text id="sim-env-label" x="20" y="28" fill="#B45309" font-size="13" font-weight="700" font-family="Inter, sans-serif">
+                STOMACH FLUID (Strong Acid)
+              </text>
+
+              <!-- Ambient acid molecules -->
+              <g id="sim-acid-dots">
+                <circle cx="65" cy="70" r="5" fill="#D97706" opacity="0.65" />
+                <text x="61" y="73" fill="#FFF" font-size="7" font-weight="700">H+</text>
+                <circle cx="340" cy="60" r="5" fill="#D97706" opacity="0.65" />
+                <text x="336" y="63" fill="#FFF" font-size="7" font-weight="700">H+</text>
+                <circle cx="95" cy="155" r="5" fill="#D97706" opacity="0.55" />
+                <circle cx="315" cy="160" r="5" fill="#D97706" opacity="0.55" />
+                <circle cx="290" cy="110" r="4" fill="#F59E0B" opacity="0.65" />
+              </g>
+
+              <!-- Outer Enteric Coating Shield -->
+              <g id="enteric-shell">
+                <circle cx="210" cy="108" r="52" fill="#CCFBF1" stroke="#0D9488" stroke-width="6" />
+                <circle cx="210" cy="108" r="41" fill="#0D9488" opacity="0.15" />
+              </g>
+
+              <!-- Inner Omeprazole Core Pellets -->
+              <g id="core-pellets">
+                <circle class="pellet" style="--tx:-75px; --ty:-32px" cx="202" cy="100" r="9" fill="#0D9488" />
+                <circle class="pellet" style="--tx:72px; --ty:-38px" cx="220" cy="96" r="8" fill="#0F766E" />
+                <circle class="pellet" style="--tx:-64px; --ty:38px" cx="198" cy="118" r="8" fill="#14B8A6" />
+                <circle class="pellet" style="--tx:82px; --ty:28px" cx="222" cy="116" r="9" fill="#0D9488" />
+                <circle class="pellet" style="--tx:0px; --ty:-56px" cx="210" cy="108" r="10" fill="#0F766E" />
+              </g>
+
+              <!-- Bottom Bloodstream Bar (visible hint) -->
+              <rect x="0" y="182" width="420" height="28" rx="0" fill="#E2E8F0" opacity="0.7" />
+              <text x="210" y="200" text-anchor="middle" fill="#475569" font-size="11" font-weight="600" font-family="Inter, sans-serif">
+                <tspan id="bloodstream-label">Waiting to reach small intestine before absorption</tspan>
+              </text>
+            </svg>
+          </div>
+
+          <!-- Dynamic Explanation Box -->
+          <div class="lg:col-span-5 space-y-3">
+            <div id="sim-status-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+              Coating Intact — Protected
+            </div>
+            <h3 id="sim-title" class="text-xl font-bold text-ink">Safe Passage Through Acid</h3>
+            <p id="sim-desc" class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              In the harsh acid of the stomach (pH 1.5–2), the enteric coating stays tightly sealed like a raincoat. Acid molecules bounce off harmlessly, keeping the medicine intact until it moves onward.
+            </p>
+            <p class="text-xs text-slate-500 pt-1">
+              Tip: This is why omeprazole capsules should be swallowed whole—never crushed or chewed.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive 3-Step Mechanism of Action (The Acid Tap) -->
+    <section id="mechanism" class="space-y-6">
+      <div class="space-y-2">
+        <p class="text-xs font-bold uppercase tracking-wider text-teal-700">Mechanism of Action</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">3 Steps to Turning Down the Acid Tap</h2>
+        <p class="text-sm sm:text-base text-slate-600 max-w-2xl">
+          Click each step below to follow omeprazole into a stomach acid-making cell (parietal cell) and watch how it locks the H<sup>+</sup>/K<sup>+</sup> ATPase proton pump.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <!-- Step Selector Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button type="button" id="step-btn-1" onclick="setMechanismStep(1)" class="text-left p-4 rounded-2xl border-2 transition-all border-teal-600 bg-teal-50/70 shadow-sm">
+            <span class="text-xs font-bold uppercase tracking-wide text-teal-700">Step 1</span>
+            <p class="text-sm sm:text-base font-bold text-ink mt-0.5">Stealth Travel</p>
+          </button>
+          <button type="button" id="step-btn-2" onclick="setMechanismStep(2)" class="text-left p-4 rounded-2xl border-2 transition-all border-slate-200 bg-slate-50 hover:bg-slate-100">
+            <span class="text-xs font-bold uppercase tracking-wide text-slate-500">Step 2</span>
+            <p class="text-sm sm:text-base font-bold text-ink mt-0.5">Acid Activation</p>
+          </button>
+          <button type="button" id="step-btn-3" onclick="setMechanismStep(3)" class="text-left p-4 rounded-2xl border-2 transition-all border-slate-200 bg-slate-50 hover:bg-slate-100">
+            <span class="text-xs font-bold uppercase tracking-wide text-slate-500">Step 3</span>
+            <p class="text-sm sm:text-base font-bold text-ink mt-0.5">Locking the Pump</p>
+          </button>
+        </div>
+
+        <!-- Diagram + Explanation -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Animated Parietal Cell & Proton Pump SVG -->
+          <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-4">
+            <svg id="mech-svg" viewBox="0 0 460 280" class="w-full h-auto" role="img" aria-label="Interactive diagram of a stomach parietal cell and proton pump">
+              <!-- Top: Stomach Lumen (Acid Space) -->
+              <rect x="0" y="0" width="460" height="82" rx="12" fill="#FEF3C7" />
+              <text x="20" y="26" fill="#92400E" font-size="11" font-weight="700" font-family="Inter, sans-serif">
+                STOMACH SPACE (Acid goes here)
+              </text>
+
+              <!-- Flowing H+ Acid Dots -->
+              <g id="acid-stream">
+                <circle class="acid-dot" cx="215" cy="78" r="7" fill="#D97706" />
+                <text class="acid-dot" x="210" y="81" fill="#FFF" font-size="7" font-weight="700">H+</text>
+                <circle class="acid-dot acid-dot-delay-1" cx="235" cy="78" r="6" fill="#F59E0B" />
+                <circle class="acid-dot acid-dot-delay-2" cx="250" cy="78" r="7" fill="#D97706" />
+                <circle class="acid-dot acid-dot-delay-3" cx="226" cy="78" r="6" fill="#F59E0B" />
+                <circle class="acid-dot acid-dot-delay-4" cx="242" cy="78" r="6" fill="#D97706" />
+              </g>
+
+              <!-- Parietal Cell Body -->
+              <rect x="40" y="96" width="380" height="128" rx="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3" />
+              <text x="64" y="130" fill="#475569" font-size="12" font-weight="700" font-family="Inter, sans-serif">
+                Parietal Cell (Acid Factory)
+              </text>
+
+              <!-- Highlight ring for Step 2 (Activation zone) -->
+              <rect id="highlight-activation" x="170" y="102" width="120" height="44" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2" opacity="0" class="transition-opacity duration-500" />
+
+              <!-- H+/K+ ATPase Proton Pump ("The Acid Tap") -->
+              <g id="proton-pump">
+                <rect x="196" y="74" width="68" height="44" rx="10" fill="#0F172A" />
+                <rect x="214" y="70" width="32" height="52" rx="6" fill="#334155" />
+                <text x="230" y="132" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700" font-family="Inter, sans-serif">
+                  H⁺/K⁺ Proton Pump
+                </text>
+              </g>
+
+              <!-- Omeprazole Molecule (moves position by step) -->
+              <g id="drug-molecule" class="transition-all duration-700 ease-in-out" transform="translate(110, 240)">
+                <circle cx="0" cy="0" r="14" fill="#0D9488" stroke="#FFFFFF" stroke-width="3" />
+                <text x="0" y="4" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="800" font-family="Inter, sans-serif">OM</text>
+              </g>
+
+              <!-- Lock Icon (appears on Step 3) -->
+              <g id="pump-lock" opacity="0" class="transition-opacity duration-500" transform="translate(268, 70)">
+                <circle cx="12" cy="12" r="14" fill="#0D9488" />
+                <path d="M8 12V10a4 4 0 0 1 8 0v2" stroke="#FFF" stroke-width="2" fill="none" />
+                <rect x="6" y="12" width="12" height="9" rx="2" fill="#FFF" />
+              </g>
+
+              <!-- Bottom: Bloodstream -->
+              <rect x="0" y="236" width="460" height="44" rx="12" fill="#E2E8F0" />
+              <text x="20" y="262" fill="#334155" font-size="11" font-weight="700" font-family="Inter, sans-serif">
+                BLOODSTREAM (Carries inactive omeprazole)
+              </text>
+            </svg>
+          </div>
+
+          <!-- Dynamic Step Text -->
+          <div class="lg:col-span-5 space-y-4">
+            <span id="mech-badge" class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-teal-100 text-teal-800">
+              Step 1 of 3
+            </span>
+            <h3 id="mech-title" class="text-xl sm:text-2xl font-bold text-ink">
+              Stealth Travel Through the Bloodstream
+            </h3>
+            <p id="mech-desc" class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Once absorbed in the small intestine, omeprazole travels quietly through your bloodstream in its <strong>inactive form</strong>. It ignores other organs and slips right into the acid-making parietal cells of your stomach wall.
+            </p>
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-sm text-slate-700">
+              <strong class="text-ink">Acid tap status:</strong>
+              <span id="mech-tap-status" class="text-amber-700 font-semibold ml-1">Running (acid H⁺ ions flowing)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Comparison Toggle (Omeprazole vs Antacids) -->
+    <section id="compare" class="space-y-6">
+      <div class="space-y-2">
+        <p class="text-xs font-bold uppercase tracking-wider text-teal-700">Key Distinction</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">Omeprazole vs. Antacids</h2>
+        <p class="text-sm sm:text-base text-slate-600 max-w-2xl">
+          Both ease heartburn, but they solve the problem in completely different ways. Switch the view to compare <strong>The Sponge</strong> against <strong>The Shut-Off Valve</strong>.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <!-- Switch -->
+        <div class="inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200">
+          <button type="button" id="cmp-btn-antacid" onclick="setComparison('antacid')" class="px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-ink">
+            The Sponge (Antacids)
+          </button>
+          <button type="button" id="cmp-btn-omeprazole" onclick="setComparison('omeprazole')" class="px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-teal-700 shadow-sm">
+            The Shut-Off Valve (Omeprazole)
+          </button>
+        </div>
+
+        <!-- Side-by-side comparison grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Antacids Card -->
+          <div id="card-antacid" class="rounded-2xl border-2 border-slate-200 bg-slate-50/60 p-6 transition-all duration-300 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-ink">Antacids — “The Sponge”</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Fast, Short</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Neutralises acid that is <em>already sitting</em> in your stomach—like wiping up a puddle on the floor without closing the tap.
+            </p>
+            <dl class="grid grid-cols-2 gap-3 text-sm pt-2">
+              <div class="bg-white rounded-xl p-3 border border-slate-200">
+                <dt class="text-xs text-slate-500">Speed</dt>
+                <dd class="font-bold text-ink">Minutes</dd>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-slate-200">
+                <dt class="text-xs text-slate-500">Duration</dt>
+                <dd class="font-bold text-ink">~1–3 hours</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Omeprazole Card -->
+          <div id="card-omeprazole" class="rounded-2xl border-2 border-teal-600 bg-teal-50/50 p-6 shadow-sm transition-all duration-300 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-ink">Omeprazole — “The Shut-Off Valve”</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-100 text-teal-800">Slower, Long</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Turns off the microscopic pumps making acid in the first place. Because your body needs time to build new pumps, one dose lasts over a day.
+            </p>
+            <dl class="grid grid-cols-2 gap-3 text-sm pt-2">
+              <div class="bg-white rounded-xl p-3 border border-teal-200">
+                <dt class="text-xs text-slate-500">Speed</dt>
+                <dd class="font-bold text-ink">1–4 days full effect</dd>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-teal-200">
+                <dt class="text-xs text-slate-500">Duration</dt>
+                <dd class="font-bold text-teal-700">24+ hours</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Extra Insights & Discovery Card -->
+    <section id="discovery" class="space-y-6">
+      <div class="space-y-2">
+        <p class="text-xs font-bold uppercase tracking-wider text-teal-700">Extra Insight</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">How One Discovery Replaced Ulcer Surgery</h2>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="space-y-2 border-l-2 border-slate-200 pl-4">
+            <span class="text-xs font-bold text-amber-700 uppercase">Before 1979</span>
+            <h3 class="text-base font-bold text-ink">Bland Diets &amp; Surgery</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Severe stomach ulcers often meant hospital stays, strict diets, or major surgery to cut acid-stimulating nerves.
+            </p>
+          </div>
+          <div class="space-y-2 border-l-2 border-teal-500 pl-4">
+            <span class="text-xs font-bold text-teal-700 uppercase">Late 1970s, Sweden</span>
+            <h3 class="text-base font-bold text-ink">Discovery at Astra</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Scientists at Astra’s Hässle lab in Sweden discovered omeprazole in the late 1970s to target the stomach’s proton pump directly.
+            </p>
+          </div>
+          <div class="space-y-2 border-l-2 border-slate-800 pl-4">
+            <span class="text-xs font-bold text-slate-700 uppercase">Late 1980s Launch</span>
+            <h3 class="text-base font-bold text-ink">Routine Everyday Care</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Launched in the late 1980s (Losec/Prilosec), omeprazole transformed ulcer care into a simple daily capsule and earned a spot on the WHO List of Essential Medicines.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. Clean Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        <p class="font-semibold text-ink">Studio 5b Submission by Santhosh Telluri (Santhosh_Omeprazole_Studio5b)</p>
+        <p class="mt-0.5">Omeprazole: Turning Down the Acid Tap • Public link requires no sign-in • Not medical advice.</p>
+      </div>
+      <p class="text-slate-400">Self-contained interactive explainer • Print/PDF ready</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Logic -->
+  <script>
+    // --- Enteric Coating Simulator ---
+    const phSlider = document.getElementById('ph-slider');
+    const phReadout = document.getElementById('ph-readout');
+    const simBg = document.getElementById('sim-bg');
+    const simEnvLabel = document.getElementById('sim-env-label');
+    const simAcidDots = document.getElementById('sim-acid-dots');
+    const entericShell = document.getElementById('enteric-shell');
+    const corePellets = document.querySelectorAll('#core-pellets .pellet');
+    const simStatusBadge = document.getElementById('sim-status-badge');
+    const simTitle = document.getElementById('sim-title');
+    const simDesc = document.getElementById('sim-desc');
+    const bloodstreamLabel = document.getElementById('bloodstream-label');
+    const btnStomach = document.getElementById('btn-stomach');
+    const btnIntestine = document.getElementById('btn-intestine');
+
+    function updateSimulatorByPH(ph) {
+      const val = parseFloat(ph);
+      const isIntestine = val >= 5.5;
+
+      if (!isIntestine) {
+        // Stomach (Acidic)
+        phReadout.textContent = `Current: pH ${val.toFixed(1)} — Stomach`;
+        phReadout.className = 'text-amber-700 text-sm font-bold';
+        simBg.style.backgroundColor = '#FFFBEB';
+        simEnvLabel.textContent = 'STOMACH FLUID (Strong Acid)';
+        simEnvLabel.setAttribute('fill', '#B45309');
+        simAcidDots.style.opacity = '1';
+
+        entericShell.classList.remove('shell-dissolving');
+        entericShell.style.opacity = '1';
+        corePellets.forEach(p => p.classList.remove('pellet-active'));
+
+        simStatusBadge.textContent = 'Coating Intact — Protected';
+        simStatusBadge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold';
+        simTitle.textContent = 'Safe Passage Through Acid';
+        simDesc.textContent = 'In the harsh acid of the stomach (pH 1.5–2), the enteric coating stays tightly sealed like a raincoat. Acid molecules bounce off harmlessly, keeping the medicine intact until it moves onward.';
+        bloodstreamLabel.textContent = 'Waiting to reach small intestine before absorption';
+
+        btnStomach.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all bg-amber-50 border-amber-400 text-amber-900 shadow-sm';
+        btnIntestine.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100';
+      } else {
+        // Small Intestine (Alkaline)
+        phReadout.textContent = `Current: pH ${val.toFixed(1)} — Small Intestine`;
+        phReadout.className = 'text-teal-700 text-sm font-bold';
+        simBg.style.backgroundColor = '#F0FDFA';
+        simEnvLabel.textContent = 'SMALL INTESTINE (Alkaline)';
+        simEnvLabel.setAttribute('fill', '#0F766E');
+        simAcidDots.style.opacity = '0.1';
+
+        entericShell.classList.add('shell-dissolving');
+        corePellets.forEach(p => p.classList.add('pellet-active'));
+
+        simStatusBadge.textContent = 'Coating Dissolved — Released';
+        simStatusBadge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold';
+        simTitle.textContent = 'Medicine Released into the Bloodstream';
+        simDesc.textContent = 'Once the pH rises to 6–7 in the small intestine, the protective coating melts away cleanly. Omeprazole dissolves and absorbs straight into the bloodstream to seek out stomach acid pumps.';
+        bloodstreamLabel.textContent = 'Omeprazole absorbed into bloodstream → headed to stomach wall';
+
+        btnIntestine.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all bg-teal-50 border-teal-500 text-teal-900 shadow-sm';
+        btnStomach.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100';
+      }
+    }
+
+    function setEnvironment(zone) {
+      const targetPH = zone === 'stomach' ? 1.8 : 6.6;
+      phSlider.value = targetPH;
+      updateSimulatorByPH(targetPH);
+    }
+
+    phSlider.addEventListener('input', (e) => updateSimulatorByPH(e.target.value));
+
+    // --- 3-Step Mechanism of Action ---
+    const mechData = {
+      1: {
+        badge: 'Step 1 of 3',
+        title: 'Stealth Travel Across the Enteric Barrier',
+        desc: 'After the enteric-coated granules pass safely into the small intestine and absorb, omeprazole travels through your bloodstream as an inactive prodrug and enters parietal cells in the stomach wall.',
+        tapStatus: 'Running (acid H⁺ ions flowing)',
+        tapClass: 'text-amber-700 font-semibold ml-1',
+        drugPos: 'translate(110, 240)',
+        highlightOpacity: '0',
+        lockOpacity: '0',
+        pauseAcid: false,
+      },
+      2: {
+        badge: 'Step 2 of 3',
+        title: 'Acid Activation into Sulfenamide in Canaliculi',
+        desc: 'Inside the acidic parietal cell canaliculi, acid converts omeprazole into its active sulfenamide form—positioned right at the secretory membrane to react with nearby proton pumps.',
+        tapStatus: 'Running (sulfenamide formed in canaliculi)',
+        tapClass: 'text-amber-700 font-semibold ml-1',
+        drugPos: 'translate(192, 124)',
+        highlightOpacity: '1',
+        lockOpacity: '0',
+        pauseAcid: false,
+      },
+      3: {
+        badge: 'Step 3 of 3',
+        title: 'Locking the H⁺/K⁺ ATPase Proton Pump',
+        desc: 'Activated sulfenamide binds covalently to the H⁺/K⁺ ATPase proton pump—shutting the acid tap. Acid stays suppressed for 24+ hours (with 1–4 days for full effect) until new pumps are made.',
+        tapStatus: 'Locked Off (acid flow halted)',
+        tapClass: 'text-teal-700 font-semibold ml-1',
+        drugPos: 'translate(230, 96)',
+        highlightOpacity: '0.2',
+        lockOpacity: '1',
+        pauseAcid: true,
+      },
+    };
+
+    function setMechanismStep(step) {
+      const info = mechData[step];
+      document.getElementById('mech-badge').textContent = info.badge;
+      document.getElementById('mech-title').textContent = info.title;
+      document.getElementById('mech-desc').textContent = info.desc;
+
+      const tapEl = document.getElementById('mech-tap-status');
+      tapEl.textContent = info.tapStatus;
+      tapEl.className = info.tapClass;
+
+      document.getElementById('drug-molecule').setAttribute('transform', info.drugPos);
+      document.getElementById('highlight-activation').setAttribute('opacity', info.highlightOpacity);
+      document.getElementById('pump-lock').setAttribute('opacity', info.lockOpacity);
+
+      const acidStream = document.getElementById('acid-stream');
+      if (info.pauseAcid) {
+        acidStream.classList.add('acid-paused');
+      } else {
+        acidStream.classList.remove('acid-paused');
+      }
+
+      // Update active button styling
+      [1, 2, 3].forEach((n) => {
+        const btn = document.getElementById(`step-btn-${n}`);
+        const label = btn.querySelector('span');
+        if (n === step) {
+          btn.className = 'text-left p-4 rounded-2xl border-2 transition-all border-teal-600 bg-teal-50/70 shadow-sm';
+          label.className = 'text-xs font-bold uppercase tracking-wide text-teal-700';
+        } else {
+          btn.className = 'text-left p-4 rounded-2xl border-2 transition-all border-slate-200 bg-slate-50 hover:bg-slate-100';
+          label.className = 'text-xs font-bold uppercase tracking-wide text-slate-500';
+        }
+      });
+    }
+
+    // --- Comparison Toggle ---
+    function setComparison(choice) {
+      const btnAntacid = document.getElementById('cmp-btn-antacid');
+      const btnOmep = document.getElementById('cmp-btn-omeprazole');
+      const cardAntacid = document.getElementById('card-antacid');
+      const cardOmep = document.getElementById('card-omeprazole');
+
+      if (choice === 'antacid') {
+        btnAntacid.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-amber-800 shadow-sm';
+        btnOmep.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-ink';
+        cardAntacid.className = 'rounded-2xl border-2 border-amber-500 bg-amber-50/60 p-6 shadow-sm transition-all duration-300 space-y-4';
+        cardOmep.className = 'rounded-2xl border-2 border-slate-200 bg-slate-50/60 p-6 opacity-80 transition-all duration-300 space-y-4';
+      } else {
+        btnOmep.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white text-teal-700 shadow-sm';
+        btnAntacid.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-ink';
+        cardOmep.className = 'rounded-2xl border-2 border-teal-600 bg-teal-50/50 p-6 shadow-sm transition-all duration-300 space-y-4';
+        cardAntacid.className = 'rounded-2xl border-2 border-slate-200 bg-slate-50/60 p-6 opacity-80 transition-all duration-300 space-y-4';
+      }
+    }
+  </script>
+</body>
+</html>
